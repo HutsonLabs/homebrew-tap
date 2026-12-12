@@ -11,7 +11,7 @@ cask "hl-editor" do
 
   livecheck do
     url "https://editor.hutsonlabs.com/download"
-    regex(%r{/Editor[._-]v?([0-9]+(?:\.[0-9]+)+)[._-]aarch64\.dmg}i)
+    regex(/\bEditor[._-]v?([0-9]+(?:\.[0-9]+)+)[._-]aarch64\.dmg/i)
     strategy :header_match
   end
 
