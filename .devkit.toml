@@ -1,0 +1,9 @@
+main = "main"
+
+[brew]  # kit brew (devkit): the Developer ID team every cask's DMG must be signed by
+team = "M9Z3N2R97A"
+
+[[check]]
+name = "style"
+inputs = ["Casks/*"]
+run = "brew style Casks"

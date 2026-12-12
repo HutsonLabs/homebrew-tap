@@ -1,0 +1,43 @@
+name: tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  casks:
+    # The tap is private until it is published; don't spend private macOS minutes before then.
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-26
+    permissions:
+      contents: read
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Cache Homebrew Bundler RubyGems
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.set-up-homebrew.outputs.gems-path }}
+          key: macos-26-rubygems-${{ steps.set-up-homebrew.outputs.gems-hash }}
+          restore-keys: macos-26-rubygems-
+
+      - run: brew style "$(brew --repository hutsonlabs/tap)/Casks"
+
+      - name: brew audit
+        run: |
+          tap="$(brew --repository hutsonlabs/tap)"
+          for cask in "$tap"/Casks/*.rb; do
+            brew audit --cask --strict --online "hutsonlabs/tap/$(basename "$cask" .rb)"
+          done
