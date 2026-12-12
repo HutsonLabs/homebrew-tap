@@ -12,7 +12,12 @@ by the HutsonLabs Developer ID (team `M9Z3N2R97A`), and updates itself, so the c
 
 ## Install
 
+Homebrew 7 refuses casks from third-party taps until you trust them, so trust this one once after
+tapping it:
+
 ```sh
+brew tap hutsonlabs/tap
+brew trust hutsonlabs/tap
 brew install --cask hutsonlabs/tap/hl-bear
 brew install --cask hutsonlabs/tap/hl-termhut
 brew install --cask hutsonlabs/tap/hl-editor
@@ -30,11 +35,10 @@ brew install --cask hutsonlabs/tap/hl-editor
   `scripts/publish-release.sh`. It can also be run by hand.
 - `kit brew status` shows each cask's version against its app's live release (the livecheck
   `/download` redirect).
-- While the GitHub repo is private, the release steps are no-ops and the CI workflow skips.
+- The release steps (`kit brew sync --if-tapped`) and the CI workflow run only while the GitHub
+  repo is public.
 
 ## Publishing
 
-1. Run `kit brew sync` once by hand, so every cask is at its app's live release.
-2. `gh repo edit HutsonLabs/homebrew-tap --visibility public --accept-visibility-change-consequences`
-3. Check the mirror caught up: `kit brew status`.
-4. On a clean Mac: `brew tap hutsonlabs/tap && brew install --cask hutsonlabs/tap/hl-editor`.
+The tap is published: `github.com/HutsonLabs/homebrew-tap` has been public since 2026-12-12.
+`kit brew status` shows whether the mirror is public and caught up with Spaces.

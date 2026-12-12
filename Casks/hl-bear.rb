@@ -17,7 +17,7 @@ cask "hl-bear" do
 
   auto_updates true
   depends_on arch: :arm64
-  depends_on macos: ">= :golden_gate"
+  depends_on macos: :golden_gate
 
   app "Bear.app"
 
