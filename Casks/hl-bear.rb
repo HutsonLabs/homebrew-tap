@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "hl-bear" do
-  version "26.12.508.e210979"
-  sha256 "d42d04550c2558cc6292bde6ad3b78ced78dd937d0f9d3faa7165157cdcf7eda"
+  version "26.12.519.c2aa7da"
+  sha256 "50e81e8e6971ba18f0dbec311e8fe20aae7ed1e348526747bc6e84763038c731"
 
   url "https://bear.hutsonlabs.com/download/bear-#{version}/Bear-#{version}.dmg"
   name "Bear"
