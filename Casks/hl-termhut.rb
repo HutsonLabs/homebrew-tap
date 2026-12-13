@@ -10,7 +10,7 @@ cask "hl-termhut" do
   homepage "https://termhut.hutsonlabs.com/"
 
   livecheck do
-    url "https://termhut.hutsonlabs.com/download"
+    url "https://hutsonlabs.com/termhut/download"
     regex(/\bterm\.hut[._-]v?([0-9]+(?:\.[0-9]+)+)\.dmg/i)
     strategy :header_match
   end
