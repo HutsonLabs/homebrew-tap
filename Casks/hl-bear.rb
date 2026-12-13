@@ -10,7 +10,7 @@ cask "hl-bear" do
   homepage "https://bear.hutsonlabs.com/"
 
   livecheck do
-    url "https://bear.hutsonlabs.com/download"
+    url "https://hutsonlabs.com/bear/download"
     regex(/\bBear[._-]v?([0-9]+(?:\.[0-9]+)+\.[0-9a-f]+)\.dmg/i)
     strategy :header_match
   end
