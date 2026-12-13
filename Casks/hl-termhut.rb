@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "hl-termhut" do
-  version "26.12.11"
-  sha256 "4cf9c21cafe82a8bf7f6794f2405c09f68e01e5b7a9e8bfbb98812e8947dcca2"
+  version "26.12.13"
+  sha256 "b685736b3bf58f816e000052b323c914fe51ae09ccc6e5cbd5d8beee12f817d5"
 
   url "https://termhut.hutsonlabs.com/releases/download/v#{version}/term.hut_#{version}.dmg"
   name "term.hut"
