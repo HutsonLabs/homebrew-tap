@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "hl-conch" do
-  version "261225.1951.322"
-  sha256 "20726a6d91c0428db278eff161e1e0a86950e73d0b7ee525c9ca1db6b141f69a"
+  version "261228.543.329"
+  sha256 "e3cfc9001db1e3d4d750deb41e3ccb7fc10a022cb62cdd4778e311a2fc8d887d"
 
   url "https://hutsonlabs.com/conch/releases/download/v#{version}/Conch_#{version}.dmg"
   name "Conch"
