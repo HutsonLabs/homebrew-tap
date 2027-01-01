@@ -4,13 +4,13 @@ cask "hl-editor" do
   version "26.11.4"
   sha256 "85ab305f825c76d1ce7275063dd6a39a30905dcebe3d54d7f72fa27bf6ae178e"
 
-  url "https://editor.hutsonlabs.com/download/v#{version}/Editor_#{version}_aarch64.dmg"
+  url "https://hutsonlabs.com/editor/download/#{version}/Editor_#{version}_aarch64.dmg"
   name "Editor"
   desc "Text and code editor"
-  homepage "https://editor.hutsonlabs.com/"
+  homepage "https://hutsonlabs.com/editor/"
 
   livecheck do
-    url "https://editor.hutsonlabs.com/download"
+    url "https://hutsonlabs.com/editor/download"
     regex(/\bEditor[._-]v?([0-9]+(?:\.[0-9]+)+)[._-]aarch64\.dmg/i)
     strategy :header_match
   end
