@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 cask "hl-editor" do
-  version "26.11.4"
-  sha256 "85ab305f825c76d1ce7275063dd6a39a30905dcebe3d54d7f72fa27bf6ae178e"
+  version "270101.2018.1"
+  sha256 "6d48fa980d9038665a5f065629a8971e2b2e429f6517e7ca1580d45e1bb04685"
 
   url "https://hutsonlabs.com/editor/download/#{version}/Editor_#{version}_aarch64.dmg"
   name "Editor"
